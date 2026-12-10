@@ -1,0 +1,26 @@
+# Convenience otimizado 1.0.0.9007 / MrBayes
+# Submeta a partir de R_Jobs; informe analysis_dir com caminho absoluto.
+# Ex.: condor_submit convenience_optimized.sub analysis_dir=/home/user/filogenia/analise
+
+universe                = vanilla
+executable              = /opt/miniconda3/bin/conda
+arguments               = "run --no-capture-output -p /opt/miniconda3/envs/convenience Rscript --vanilla _check_convenience_optimized.R '$(analysis_dir)' '$ENV(HOME)/R/convenience-1.0.0.9007'"
+
+# O diretório inicial é o diretório de submissão (R_Jobs).
+# Os logs ficam junto aos dados, sem sobrescrever jobs anteriores.
+log                     = $(analysis_dir)/convenience_opt.$(Cluster).log
+output                  = $(analysis_dir)/convenience_opt.$(Cluster).$(Process).out
+error                   = $(analysis_dir)/convenience_opt.$(Cluster).$(Process).err
+
+should_transfer_files   = NO
+
+# Dual8: 16 workers ESS + margem para coordenadores.
+request_cpus            = 20
+request_memory          = $(memory:80GB)
+request_disk            = $(disk:30GB)
+
+# Defaults substituíveis pela linha de comando.
+# Limita threads de bibliotecas numéricas dentro dos processos R.
+environment             = "CONVENIENCE_BURNIN=$(burnin:auto) CONVENIENCE_LOAD_WORKERS=$(load_workers:2) CONVENIENCE_FULL_REPORT=$(full_report:0) CONVENIENCE_PLOTS=$(plots:1) OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1"
+
+queue 1
