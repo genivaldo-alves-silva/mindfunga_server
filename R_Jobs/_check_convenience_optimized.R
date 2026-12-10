@@ -25,10 +25,10 @@ if (!identical(burnin_arg, "auto")) {
   }
 }
 
-# Selecionar a biblioteca privada, nunca substituir o pacote global.
-lib <- if (length(args) == 2L) args[2] else "~/R/convenience-1.0.0.9007"
+# Selecionar a biblioteca compartilhada versionada, sem substituir o pacote original.
+lib <- if (length(args) == 2L) args[2] else "/opt/mindfunga/R/convenience-1.0.0.9007"
 lib <- normalizePath(path.expand(lib), mustWork = TRUE)
-.libPaths(c(lib, .libPaths()))
+.libPaths(c(lib, .Library.site, .Library))
 library(convenience, lib.loc = lib)
 stopifnot(as.character(packageVersion("convenience")) == "1.0.0.9007",
           identical(normalizePath(find.package("convenience")),

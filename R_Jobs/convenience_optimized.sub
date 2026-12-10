@@ -4,7 +4,7 @@
 
 universe                = vanilla
 executable              = /opt/miniconda3/bin/conda
-arguments               = "run --no-capture-output -p /opt/miniconda3/envs/convenience Rscript --vanilla _check_convenience_optimized.R '$(analysis_dir)' '$ENV(HOME)/R/convenience-1.0.0.9007'"
+arguments               = "run --no-capture-output -p /opt/miniconda3/envs/convenience Rscript --vanilla _check_convenience_optimized.R '$(analysis_dir)' '/opt/mindfunga/R/convenience-1.0.0.9007'"
 
 # O diretório inicial é o diretório de submissão (R_Jobs).
 # Os logs ficam junto aos dados, sem sobrescrever jobs anteriores.
