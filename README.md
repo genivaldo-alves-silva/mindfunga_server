@@ -11,3 +11,5 @@
 [08. Submetendo Job em BEAST](/08.%20Submetendo%20Job%20em%20BEAST.md)<br>
 [09. Submetendo Job em PartitionFinder2](/09.%20Submetendo%20Job%20em%20PartitionFinder2.md)<br>
 [10. Submetendo Job em Convenience](/10.%20Submetendo%20Job%20em%20Convenience.md)
+
+[MrBayes 3.2.9 no mindfunga — seleção automática DUAL2 Double e CPU8](./MrBayes_Jobs/admin/README.md)

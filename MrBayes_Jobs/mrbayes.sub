@@ -1,18 +1,14 @@
-# mrbayes.sub
-# Submissão de MrBayes via Condor
-# em log, output e erro, você pode definir os nomes dos arquivos de log
-
-executable              = /usr/bin/mpirun
-arguments               = --mca plm isolated --oversubscribe -np 8 /usr/local/bin/mb infile.nex
-
-log                     = mrbayes.log
-output                  = mrbayes.out
-error                   = mrbayes.err
-
-should_transfer_files   = NO
-
-request_cpus            = 8
-request_memory          = 6G
-request_disk            = 7G
-
+universe = vanilla
+executable = /usr/local/libexec/mindfunga-mb-3.2.9/run.py
+arguments = $$(Cpus) $$(GPUs:0) $(ClusterId).$(ProcId)
+should_transfer_files = NO
+log = mb.$(ClusterId).$(ProcId).log
+output = mb.$(ClusterId).$(ProcId).out
+error = mb.$(ClusterId).$(ProcId).err
+request_memory = 12GB
+request_disk = 7GB
+pair = (ifThenElse(isUndefined(TARGET.GPUs),0,TARGET.GPUs) >= 2)
+request_cpus = ifThenElse($(pair),2,8)
+request_gpus = ifThenElse($(pair),2,0)
+requirements = (TARGET.Machine == "mindfunga") && (TARGET.Cpus >= ifThenElse($(pair),2,8))
 queue
